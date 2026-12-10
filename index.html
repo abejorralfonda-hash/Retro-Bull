@@ -18,7 +18,16 @@ h1 em{font-style:normal;color:var(--gold)}
 .badge{border:1px solid rgba(242,181,68,.45);border-radius:999px;padding:7px 13px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-family:Arial,sans-serif}
 .howto{margin-top:18px;background:rgba(13,11,10,.72);border:1px solid rgba(242,181,68,.45);border-radius:12px;padding:14px 20px;max-width:580px;animation:howtoGlow 2.6s ease-in-out infinite}
 @keyframes howtoGlow{0%,100%{border-color:rgba(242,181,68,.4);box-shadow:0 0 0 0 rgba(242,181,68,0)}50%{border-color:rgba(242,181,68,1);box-shadow:0 0 20px 2px rgba(242,181,68,.32),inset 0 0 14px rgba(242,181,68,.07)}}
-@media(prefers-reduced-motion:reduce){.howto{animation:none}}
+@media(prefers-reduced-motion:reduce){.howto,.card.hot{animation:none}}
+.card.hot{position:relative;border-color:rgba(242,181,68,.7);animation:hotGlow 2.6s ease-in-out infinite}
+@keyframes hotGlow{0%,100%{border-color:rgba(242,181,68,.45);box-shadow:0 0 0 0 rgba(242,181,68,0)}50%{border-color:rgba(242,181,68,1);box-shadow:0 0 20px 2px rgba(242,181,68,.28),inset 0 0 14px rgba(242,181,68,.06)}}
+.hotbadge{position:absolute;top:10px;left:10px;z-index:2;background:var(--gold);color:#111;font-family:Arial,sans-serif;font-weight:700;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.timebadge{display:inline-block;align-self:flex-start;font-family:Arial,sans-serif;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(242,181,68,.4);border-radius:999px;padding:4px 9px}
+#carta .video-card{grid-column:1/-1}
+#carta .video-card video{height:300px;min-height:300px}
+.upsell{margin-top:10px;border:1px solid rgba(242,181,68,.6);background:rgba(242,181,68,.08);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px;color:var(--cream)}
+.upsell b{color:var(--gold)}
+.upsell button{margin-left:auto;background:var(--gold);color:#111;border:0;border-radius:999px;padding:7px 12px;font-weight:700;font-size:11px;cursor:pointer}
 .howto strong{display:block;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;font-family:Arial,sans-serif;font-size:12px;margin-bottom:6px}
 .howto p{color:#ded2c0;font-family:Arial,sans-serif;font-size:14px;margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#111;border:0;padding:13px 22px;border-radius:999px;font-family:Arial,sans-serif;font-weight:bold;text-transform:uppercase;letter-spacing:.07em;font-size:13px}
@@ -101,6 +110,11 @@ footer .btn{margin-top:18px}
 .rate-box textarea{width:100%;background:#0d0b0a;border:1px solid #3a2c1c;color:var(--cream);border-radius:8px;padding:10px;font-size:14px;min-height:70px}
 .rate-box .btn{margin-top:10px}
 
+.bankbox{margin-top:14px;border:2px solid var(--gold);border-radius:12px;background:rgba(242,181,68,.09);padding:16px 14px;text-align:center}
+.bank-title{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.bank-name{font-family:Arial,sans-serif;font-size:19px;font-weight:700;color:var(--cream)}
+.bank-key{font-family:Arial,sans-serif;font-size:32px;font-weight:800;color:var(--gold);letter-spacing:.03em;line-height:1.2;margin:6px 0 12px;word-break:break-word}
+.bank-copy{background:var(--gold);color:#111;border:0;border-radius:999px;padding:9px 18px;font-family:Arial,sans-serif;font-weight:700;font-size:12px;cursor:pointer}
 @media(max-width:760px){.mich-grid,.papas-grid{grid-template-columns:1fr}.gas-grid{columns:1}} 
 </style></head><body>
 <header>
@@ -108,17 +122,17 @@ footer .btn{margin-top:18px}
  <div class="kicker">Barrio Obrero · Bello</div>
  <h1>La smash <em>más rápida</em><br>de Bello</h1>
  <p class="sub">Carne 100% artesanal a la parrilla smash. Arma tu pedido tú mismo: elige mesa, llevar o domicilio y paga. Lista en ~15 min.</p>
- <div class="badges"><span class="badge">100% carne artesanal</span><span class="badge">Lista en ~15 min</span><span class="badge">Auto-servicio</span></div>
+ <div class="badges"><span class="badge">100% carne artesanal</span><span class="badge">Lista en ~15 min</span><span class="badge">Auto-servicio</span><span class="badge">Desde $23.000</span></div>
  <a class="btn" href="#carta">Ver carta y armar pedido</a>
 <div class="howto"><strong>Arma tu pedido</strong><p>Agrega productos al carrito, elige si es para mesa, llevar o domicilio y confirma al pagar. Tu pedido se envía solo al final.</p></div>
 </header>
 <main class="wrap">
 <section id="carta"><div class="sec-head"><span>Nuestra carta</span><h2>Solo Smash</h2></div>
-<div class="grid"><article class="card reveal" style="--d:0.0s">
+<div class="grid"><article class="card reveal hot" style="--d:0.0s"><span class="hotbadge">🔥 La más pedida</span>
       <div class="card-img"><img src="assets/smash-clasica.png" alt="SMASH CLÁSICA" loading="lazy"></div>
       <div class="card-body">
         <div class="card-top"><h3>SMASH CLÁSICA</h3><span class="price">$23.000</span></div>
-        <div class="macros"><span>≈ 740 Cal</span><span>49 g proteína</span></div>
+        <div class="macros"><span>≈ 740 Cal</span><span>49 g proteína</span></div><span class="timebadge">⏱ Lista en ~15 min</span>
         <ul class="ings"><li>Pan brioche</li><li>Carne smash</li><li>Pepinillo</li><li>Queso cheddar</li><li>Salsa de la casa</li><li>Tocineta</li><li>Topping cebolla y tocineta</li></ul>
         <button class="add" data-id="clasica">+ Añadir al carrito</button>
       </div>
@@ -126,15 +140,15 @@ footer .btn{margin-top:18px}
       <div class="card-img"><img src="assets/oklahoma.png" alt="OKLAHOMA" loading="lazy"></div>
       <div class="card-body">
         <div class="card-top"><h3>OKLAHOMA</h3><span class="price">$23.000</span></div>
-        <div class="macros"><span>≈ 735 Cal</span><span>48 g proteína</span></div>
+        <div class="macros"><span>≈ 735 Cal</span><span>48 g proteína</span></div><span class="timebadge">⏱ Lista en ~15 min</span>
         <ul class="ings"><li>Pan brioche</li><li>Carne smash</li><li>Cebolla</li><li>Pepinillo</li><li>Queso cheddar</li><li>Salsa de la casa</li><li>Tocineta</li><li>Topping cebolla y tocineta</li></ul>
         <button class="add" data-id="oklahoma">+ Añadir al carrito</button>
       </div>
     </article><article class="card reveal" style="--d:0.1s">
       <div class="card-img"><img src="assets/super-smash.png" alt="SUPER SMASH" loading="lazy"></div>
       <div class="card-body">
-        <div class="card-top"><h3>SUPER SMASH</h3><span class="price">$28.000</span></div>
-        <div class="macros"><span>≈ 1050 Cal</span><span>65 g proteína</span></div>
+        <div class="card-top"><h3>SUPER SMASH</h3><span class="price">$26.000</span></div>
+        <div class="macros"><span>≈ 1050 Cal</span><span>65 g proteína</span></div><span class="timebadge">⏱ Lista en ~15 min</span>
         <ul class="ings"><li>Doble carne smash</li><li>Doble queso cheddar</li><li>Doble tocineta</li><li>Mermelada de tocineta</li><li>Pepinillos</li><li>Salsa de la casa</li></ul>
         <button class="add" data-id="super">+ Añadir al carrito</button>
       </div>
@@ -184,28 +198,39 @@ footer .btn{margin-top:18px}
   <input id="contacto" placeholder="Nombre y teléfono (para confirmar)">
   <h3>Método de pago</h3>
   <select id="pago"><option>Transferencia</option><option>Efectivo</option></select>
+   <div class="bankbox" id="bankbox">
+     <div class="bank-title">💳 Pago por transferencia</div>
+     <div class="bank-name">MARIO JEREZ</div>
+     <div class="bank-key" id="bankKey">316 465 7690</div>
+     <button class="bank-copy" id="copyBank" type="button">📋 Copiar llave</button>
+   </div>
   <p class="note">Tu pedido se arma y pasa a cocina al confirmar el pago. El mesero solo te lo entrega.</p>
   <button id="pay">Confirmar pago y enviar pedido</button>
   <div class="note" id="done" style="display:none;color:var(--gold);font-weight:bold">✅ Pedido enviado. Te esperamos.</div>
  </div>
 </div></div>
 <script>
-const P={"clasica": {"name": "SMASH CLÁSICA", "price": 23000}, "oklahoma": {"name": "OKLAHOMA", "price": 23000}, "super": {"name": "SUPER SMASH", "price": 28000}, "mich-cereza": {"name": "Michelada de cereza", "price": 5000}, "mich-limon": {"name": "Michelada de limón", "price": 5000}, "mich-fresa": {"name": "Michelada de fresa", "price": 5000}, "gas0": {"name": "Coca-Cola 350 ml", "price": 5500}, "gas1": {"name": "Quatro 237 ml", "price": 4500}, "gas2": {"name": "Premio 237 ml", "price": 4500}, "gas3": {"name": "Coca-Cola 237 ml", "price": 5500}, "gas4": {"name": "Fuze Tea Negro 400 ml", "price": 5500}, "gas5": {"name": "Quatro 400 ml", "price": 5500}, "gas6": {"name": "Del Valle Naranja 400 ml", "price": 5000}, "gas7": {"name": "Agua 600 ml", "price": 5000}, "gas8": {"name": "Soda sin sabor 237 ml", "price": 4500}, "gas9": {"name": "Coca-Cola Zero", "price": 5500}, "gas10": {"name": "Cherry Cola", "price": 4500}, "gas11": {"name": "Coca-Cola domicilio", "price": 6000}, "papas": {"name": "Papas a la francesa", "price": 5000}, "chuzo": {"name": "Chuzo Retro", "price": 24000}, "papasretro": {"name": "Papas Retro", "price": 24000}, "rel-mexicana": {"name": "Rellena Mexicana", "price": 26000}, "rel-mexicana-p": {"name": "Rellena Mexicana con papas", "price": 27900}, "rel-americana": {"name": "Rellena Americana", "price": 26000}, "rel-americana-p": {"name": "Rellena Americana con papas", "price": 27900}, "rel-italiana": {"name": "Rellena Italiana", "price": 26000}, "rel-italiana-p": {"name": "Rellena Italiana con papas", "price": 27900}, "rel-argentina": {"name": "Rellena Argentina", "price": 26000}, "rel-argentina-p": {"name": "Rellena Argentina con papas", "price": 27900}, "rel-colombiana": {"name": "Rellena Colombiana", "price": 26000}, "rel-colombiana-p": {"name": "Rellena Colombiana con papas", "price": 27900}};
+const P={"clasica": {"name": "SMASH CLÁSICA", "price": 23000}, "oklahoma": {"name": "OKLAHOMA", "price": 23000}, "super": {"name": "SUPER SMASH", "price": 26000}, "mich-cereza": {"name": "Michelada de cereza", "price": 5000}, "mich-limon": {"name": "Michelada de limón", "price": 5000}, "mich-fresa": {"name": "Michelada de fresa", "price": 5000}, "gas0": {"name": "Coca-Cola 350 ml", "price": 5500}, "gas1": {"name": "Quatro 237 ml", "price": 4500}, "gas2": {"name": "Premio 237 ml", "price": 4500}, "gas3": {"name": "Coca-Cola 237 ml", "price": 5500}, "gas4": {"name": "Fuze Tea Negro 400 ml", "price": 5500}, "gas5": {"name": "Quatro 400 ml", "price": 5500}, "gas6": {"name": "Del Valle Naranja 400 ml", "price": 5000}, "gas7": {"name": "Agua 600 ml", "price": 5000}, "gas8": {"name": "Soda sin sabor 237 ml", "price": 4500}, "gas9": {"name": "Coca-Cola Zero", "price": 5500}, "gas10": {"name": "Cherry Cola", "price": 4500}, "gas11": {"name": "Coca-Cola domicilio", "price": 6000}, "papas": {"name": "Papas a la francesa", "price": 5000}, "chuzo": {"name": "Chuzo Retro", "price": 24000}, "papasretro": {"name": "Papas Retro", "price": 24000}, "rel-mexicana": {"name": "Rellena Mexicana", "price": 26000}, "rel-mexicana-p": {"name": "Rellena Mexicana con papas", "price": 27900}, "rel-americana": {"name": "Rellena Americana", "price": 26000}, "rel-americana-p": {"name": "Rellena Americana con papas", "price": 27900}, "rel-italiana": {"name": "Rellena Italiana", "price": 26000}, "rel-italiana-p": {"name": "Rellena Italiana con papas", "price": 27900}, "rel-argentina": {"name": "Rellena Argentina", "price": 26000}, "rel-argentina-p": {"name": "Rellena Argentina con papas", "price": 27900}, "rel-colombiana": {"name": "Rellena Colombiana", "price": 26000}, "rel-colombiana-p": {"name": "Rellena Colombiana con papas", "price": 27900}};
 let cart={};let notes={};
 const money=n=>"$"+n.toLocaleString("es-CO");
+function track(id){try{const d=JSON.parse(localStorage.getItem("retro_clicks")||"{}");d[id]=(d[id]||0)+1;localStorage.setItem("retro_clicks",JSON.stringify(d));}catch(e){}}
 function paint(){
  let c=0,t=0,lines="";
  for(const id in cart){const q=cart[id],p=P[id];c+=q;t+=q*p.price;
   const noObs=id.startsWith("mich")||id.startsWith("gas");
   lines+=`<div class="cart-item"><div class="line"><span class="name">${p.name}</span><span class="qty"><button data-act="minus" data-id="${id}">−</button><span>${q}</span><button data-act="plus" data-id="${id}">+</button></span><b>${money(q*p.price)}</b></div>${noObs?"":`<input class="obs" data-id="${id}" placeholder="Observación (ej. sin pepinillo)">`}</div>`;}
+ if(Object.keys(cart).some(id=>id.startsWith("rel-"))&&!["clasica","oklahoma","super"].some(id=>cart[id])){
+   lines+='<div class="upsell"><span>🔥 ¿Te sumas una Smash Clásica?</span><b>$23.000</b><button id="addSmash">+ Agregar</button></div>';
+  }
  document.getElementById("lines").innerHTML=lines||"<p class='note'>Aún no agregas productos.</p>";
+  const up=document.getElementById("addSmash");if(up)up.onclick=()=>{cart.clasica=(cart.clasica||0)+1;track("clasica");paint();};
  document.querySelectorAll(".obs").forEach(i=>{i.value=notes[i.dataset.id]||"";});
  document.getElementById("total").textContent=money(t);
  document.getElementById("cartinfo").textContent=c+" producto"+(c===1?"":"s")+" · "+money(t);
  document.getElementById("cartbar").classList.toggle("show",c>0);
  document.getElementById("pay").disabled=c===0;
 }
-document.querySelectorAll(".add,.add-mini").forEach(b=>b.onclick=()=>{const id=b.dataset.id;cart[id]=(cart[id]||0)+1;paint();});
+document.querySelectorAll(".add,.add-mini").forEach(b=>b.onclick=()=>{const id=b.dataset.id;cart[id]=(cart[id]||0)+1;track(id);paint();});
 document.getElementById("lines").addEventListener("input",e=>{if(e.target.classList.contains("obs"))notes[e.target.dataset.id]=e.target.value;});
 document.getElementById("lines").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.id;if(b.dataset.act==="plus")cart[id]++;else{cart[id]--;if(cart[id]<=0)delete cart[id];}paint();};
 const ov=document.getElementById("overlay");
@@ -246,6 +271,10 @@ document.getElementById("sendRate").onclick=()=>{
  window.open("https://wa.me/573173206279?text="+encodeURIComponent(txt),"_blank");
  document.getElementById("rateDone").style.display="block";
 };
+const pagoSel=document.getElementById("pago");
+function updPago(){document.getElementById("bankbox").style.display=pagoSel.value==="Transferencia"?"block":"none";}
+pagoSel.onchange=updPago;updPago();
+document.getElementById("copyBank").onclick=()=>{try{navigator.clipboard.writeText("3164657690");}catch(e){}const b=document.getElementById("copyBank");b.textContent="✅ Llave copiada";setTimeout(()=>b.textContent="📋 Copiar llave",1800);};
 paint();
 </script>
 </body></html>
